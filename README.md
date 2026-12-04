@@ -7,6 +7,27 @@ Kitty desfocado com cantos arredondados, paleta Nord e atalhos de produtividade.
 **Testado em:** Ubuntu 22.04.5 LTS, GNOME Shell 42.9, sessão X11.
 Veja [Compatibilidade](#compatibilidade) para outras versões.
 
+![Desktop: Kitty com divisões e abas sobre o wallpaper, barra superior e dock translúcidas](docs/screenshots/desktop.png)
+
+## Capturas
+
+**Terminal:** Kitty com fundo desfocado, cantos arredondados, divisões
+(`Ctrl+\` e `Ctrl+=`), abas powerline e prompt Starship.
+
+![Kitty com três painéis e duas abas](docs/screenshots/terminal.png)
+
+**Grade de aplicativos** organizada em pastas por categoria
+(`extras/organizar-apps.sh`):
+
+![Pastas da grade de aplicativos](docs/screenshots/app-grid.png)
+
+**VS Code** com One Dark Pro Monokai Darker, Material Icon Theme e barra de
+título própria, combinando com o resto do sistema:
+
+![VS Code](docs/screenshots/vscode.png)
+
+> O wallpaper das capturas não faz parte do repositório.
+
 ## Visual
 
 | Item | Valor |
