@@ -51,7 +51,13 @@ for uuid in "${SYSTEM_EXTENSIONS[@]}"; do
 done
 
 log "Habilitando extensões"
+# Atenção: a Ubuntu Dock (e a DING) são ligadas pelo modo de sessão do Ubuntu
+# (/usr/share/gnome-shell/modes/ubuntu.json). Tirá-las de enabled-extensions
+# não basta: só disabled-extensions tem prioridade sobre o modo de sessão.
+# Sem isso, a Ubuntu Dock roda junto com o Dash to Dock e aparecem duas docks
+# na visão geral e na grade de aplicativos.
 current=$(gsettings get org.gnome.shell enabled-extensions)
+current_off=$(gsettings get org.gnome.shell disabled-extensions)
 want=()
 for uuid in "${SYSTEM_EXTENSIONS[@]}" "${EGO_EXTENSIONS[@]}"; do
   # No apply, só habilita o que de fato foi instalado.
@@ -61,24 +67,28 @@ done
 
 if [[ $MODE == check ]]; then
   for uuid in "${want[@]}"; do
-    if [[ $current == *"'$uuid'"* ]]; then pass "habilitada $uuid"; else fail "não habilitada: $uuid"; fi
+    if [[ $current == *"'$uuid'"* && $current_off != *"'$uuid'"* ]]; then pass "habilitada $uuid"
+    else fail "não habilitada: $uuid"; fi
   done
   for uuid in "${CONFLICTING[@]}"; do
-    if [[ $current == *"'$uuid'"* ]]; then fail "deveria estar desabilitada: $uuid"
-    else pass "desabilitada $uuid"; fi
+    if [[ $current_off == *"'$uuid'"* && $current != *"'$uuid'"* ]]; then pass "desabilitada $uuid"
+    else fail "deveria estar em disabled-extensions: $uuid"; fi
   done
 else
-  new=$(python3 -I - "$current" "${CONFLICTING[*]}" "${want[@]}" <<'PY'
+  lists=$(python3 -I - "$current" "$current_off" "${CONFLICTING[*]}" "${want[@]}" <<'PY'
 import sys, ast
-cur = ast.literal_eval(sys.argv[1].replace('@as ', ''))
-drop = set(sys.argv[2].split())
-out = [u for u in cur if u not in drop]
-for u in sys.argv[3:]:
-    if u not in out: out.append(u)
-print(str(out))
+parse = lambda v: ast.literal_eval(v.replace('@as ', ''))
+on, off = parse(sys.argv[1]), parse(sys.argv[2])
+drop, want = sys.argv[3].split(), sys.argv[4:]
+on = [u for u in on if u not in drop]
+on += [u for u in want if u not in on]
+off = [u for u in off if u not in want]
+off += [u for u in drop if u not in off]
+print(str(on)); print(str(off))
 PY
 )
-  gset org.gnome.shell enabled-extensions "$new"
+  gset org.gnome.shell enabled-extensions "$(sed -n 1p <<<"$lists")"
+  gset org.gnome.shell disabled-extensions "$(sed -n 2p <<<"$lists")"
   # Extensões novas só carregam após reiniciar o Shell (X11: Alt+F2 → r;
   # Wayland: sair e entrar na sessão).
 fi

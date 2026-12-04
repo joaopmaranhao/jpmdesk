@@ -171,7 +171,16 @@ Se preferir fazer à mão (ou entender o que os scripts fazem):
 6. **Extensões:** pelo Extension Manager, instale Dash to Dock, Blur my Shell,
    Rounded Window Corners, Just Perfection e Compiz alike Magic Lamp Effect.
    Desabilite a Ubuntu Dock (conflita com o Dash to Dock) e, se quiser, a
-   Desktop Icons NG.
+   Desktop Icons NG. **Desligar pelo app não basta:** as duas são ligadas pelo
+   modo de sessão do Ubuntu, e só a lista `disabled-extensions` vence isso. Sem
+   ela, a Ubuntu Dock continua rodando e aparecem **duas docks** na grade de
+   aplicativos:
+   ```bash
+   gsettings set org.gnome.shell disabled-extensions "['ubuntu-dock@ubuntu.com', 'ding@rastersoft.com']"
+   ```
+   Confira com `gnome-extensions info ubuntu-dock@ubuntu.com` (deve dizer
+   `DISABLED`). Remover o pacote pelo apt não é recomendado, porque leva junto
+   os metapacotes `ubuntu-desktop`.
 7. **Correção dos cantos:** veja a [seção abaixo](#cantos-arredondados--desfoque).
 8. **Configurações:** os valores exatos estão em
    [`scripts/40-gnome-settings.sh`](scripts/40-gnome-settings.sh), um
