@@ -42,7 +42,7 @@ título própria, combinando com o resto do sistema:
 | Desfoque | Barra superior, e fundo do Kitty e do GNOME Terminal (Blur my Shell) |
 | Animação | Minimizar com "lâmpada mágica" |
 | Terminal | Kitty, fundo `#0a0d12` a 90%, JetBrainsMono Nerd Font, zsh + Oh My Zsh + Starship |
-| VS Code | One Dark Pro Monokai Darker (ou Nord escurecido), Material Icon Theme |
+| VS Code | One Dark Pro Monokai Darker, Material Icon Theme |
 | Luz noturna | 19h às 7h, 3700 K |
 | Área de trabalho | Sem ícones (DING desligado) |
 
@@ -81,7 +81,7 @@ também têm backup na mesma pasta.
 |---|---|---|
 | 00 | `scripts/00-packages.sh` | Pacotes apt (único que usa sudo) |
 | 10 | `scripts/10-themes.sh` | Orchis, Tela e Bibata |
-| 20 | `scripts/20-fonts.sh` | Inter e Nerd Fonts JetBrainsMono e Mononoki |
+| 20 | `scripts/20-fonts.sh` | Inter e Nerd Font JetBrainsMono |
 | 30 | `scripts/30-extensions.sh` | Baixa do extensions.gnome.org a versão compatível com o seu GNOME e habilita |
 | 35 | `scripts/35-rwc-blur-fix.sh` | Correção de compatibilidade entre cantos arredondados e desfoque ([detalhes](#cantos-arredondados--desfoque)) |
 | 40 | `scripts/40-gnome-settings.sh` | Todas as configurações do GNOME (aparência, dock, barra, desfoque, cantos, luz noturna, atalhos) |
@@ -115,7 +115,7 @@ comando ainda vence o preset.
 | Preset | Ideia |
 |---|---|
 | `PRESET=macos` | Botões à esquerda, dock maior, cursor branco, cantos de 14 px |
-| `PRESET=claro` | Tema e ícones claros, dock clara, VS Code Nord (terminal continua escuro) |
+| `PRESET=claro` | Tema e ícones claros, dock clara (terminal e VS Code continuam escuros) |
 | `PRESET=produtividade` | Dock fixa à esquerda, botão Atividades, sem desfoque, maximizadas sem cantos (mais leve) |
 | `PRESET=roxo` | Destaque roxo no tema, nos ícones, na dock e no terminal |
 
@@ -125,6 +125,38 @@ comando ainda vence o preset.
   Mídia, Escritório, Internet, Jogos, Sistema). Edite as listas à vontade; apps
   não instalados são ignorados. `--reset-layout` reordena a grade em ordem
   alfabética. Aceita `--dry-run` e `--check`.
+- `extras/login.sh`: tela de login (GDM) com o seu wallpaper de fundo (um por
+  monitor, levemente escurecido), barra superior transparente, relógio com dia
+  da semana e data (`qui 4 dez 15:21`), fonte Inter e lista de usuários
+  legível sobre a imagem. Usa sudo e é reversível:
+  ```bash
+  extras/login.sh instalar            # aplica (veja em Trocar de usuário)
+  extras/login.sh foto ~/eu.jpg       # sua foto de usuário (sem sudo)
+  extras/login.sh remover             # volta ao padrão do Ubuntu
+  ```
+  O script copia o tema Yaru do sistema, acrescenta
+  [`config/gdm/jpmdesk.css`](config/gdm/jpmdesk.css) e o registra como uma
+  alternativa (`update-alternatives`); nenhum arquivo do Ubuntu é alterado.
+  Se trocar o wallpaper, rode `extras/login.sh gerar && extras/login.sh instalar`
+  de novo.
+  A tela de login carrega o tema uma vez, ao iniciar; "Trocar de usuário"
+  reaproveita a que já está aberta. Para ver a mudança sem reiniciar o PC:
+  `sudo pkill -u gdm -x gnome-shell` (o GDM abre outra na hora; sua sessão
+  não é afetada).
+- `extras/brave.sh`: Brave com o visual do sistema: tema GTK (cores do
+  Orchis), fontes Inter e JetBrainsMono nos sites, barra sem Rewards, Wallet,
+  Leo e News, favoritos só na nova aba, abas verticais recolhidas (abrem ao
+  passar o mouse), nova aba sem patrocínio e Economia de memória. Com o Brave
+  **fechado**:
+  ```bash
+  extras/brave.sh --dry-run     # mostra cada mudança
+  extras/brave.sh               # aplica (faz backup antes)
+  extras/brave.sh --restaurar   # volta o último backup
+  ```
+  Pela interface (o script não alcança): wallpaper na nova aba (Personalizar >
+  Imagem de fundo) e a extensão
+  [Dark Reader](https://chromewebstore.google.com/detail/eimadpbcbfnmbkopoojfekhnkhdbieeh)
+  para sites escuros.
 
 ## Atalhos
 
@@ -166,7 +198,7 @@ Se preferir fazer à mão (ou entender o que os scripts fazem):
 4. **Cursor:** extraia `Bibata-Modern-Classic.tar.xz` (release v2.0.7 de
    `ful1e5/Bibata_Cursor`) em `~/.icons`.
 5. **Fontes:** Inter (release v4.1 de `rsms/inter`, TTFs de `extras/ttf`) e as
-   Nerd Fonts JetBrainsMono e Mononoki em `~/.local/share/fonts`, depois
+   Nerd Font JetBrainsMono em `~/.local/share/fonts`, depois
    `fc-cache -f`.
 6. **Extensões:** pelo Extension Manager, instale Dash to Dock, Blur my Shell,
    Rounded Window Corners, Just Perfection e Compiz alike Magic Lamp Effect.
@@ -255,7 +287,6 @@ isolar; o `--check` dele passou) e os presets em um desktop real (só em
 
 - **Wallpaper:** não incluído (direitos da imagem). Use
   `WALLPAPER=/caminho/da/imagem.jpg ./install.sh --only 40`.
-- **Tela de boot (Plymouth), menu do GRUB e tela de login (GDM):** planejados,
-  ainda não feitos.
+- **Tela de boot (Plymouth) e menu do GRUB:** ficam no padrão do Ubuntu.
 - **Apps favoritos da dock:** são pessoais. Use as configurações do GNOME ou
   `gsettings set org.gnome.shell favorite-apps "[...]"`.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fontes: Inter (interface) e Nerd Fonts JetBrainsMono e Mononoki (terminal).
+# Fontes: Inter (interface) e Nerd Font JetBrainsMono (terminal).
 source "$(dirname "$0")/lib.sh"
 
 FONT_DIR="$HOME/.local/share/fonts"
@@ -22,7 +22,7 @@ else
   changed=1
 fi
 
-for nf in JetBrainsMono Mononoki; do
+for nf in JetBrainsMono; do
   log "Nerd Font $nf"
   if has_font "$nf Nerd Font"; then
     pass "fonte $nf Nerd Font"; [[ $MODE == check ]] || info "já instalada"

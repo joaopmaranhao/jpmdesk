@@ -6,7 +6,7 @@ PACKAGES=(
   git curl wget unzip sassc libglib2.0-dev-bin python3-gi
   gnome-tweaks gnome-shell-extensions gnome-shell-extension-manager
   gnome-shell-extension-appindicator dconf-cli
-  zsh kitty fontconfig xdotool
+  zsh kitty fontconfig
 )
 
 log "Pacotes do sistema"

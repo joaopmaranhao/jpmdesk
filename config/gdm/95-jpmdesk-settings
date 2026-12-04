@@ -1,0 +1,6 @@
+# Tela de login (GDM), instalado por extras/login.sh. Compilado pelo GDM ao iniciar.
+# Relógio da barra superior: "qui 4 dez 15:21" (idioma das datas do sistema).
+[org/gnome/desktop/interface]
+clock-format='24h'
+clock-show-weekday=true
+clock-show-date=true

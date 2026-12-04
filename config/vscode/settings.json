@@ -24,35 +24,6 @@
         120
     ],
     "workbench.colorCustomizations": {
-        "editorRuler.foreground": "#ffffff15",
-        "[Nord]": {
-            "editor.background": "#1a1d24",
-            "editorGutter.background": "#1a1d24",
-            "editor.lineHighlightBackground": "#20242c",
-            "editorWidget.background": "#15181e",
-            "editorGroupHeader.tabsBackground": "#15181e",
-            "tab.activeBackground": "#1a1d24",
-            "tab.inactiveBackground": "#15181e",
-            "tab.border": "#222730",
-            "sideBar.background": "#15181e",
-            "sideBarSectionHeader.background": "#111318",
-            "activityBar.background": "#111318",
-            "titleBar.activeBackground": "#111318",
-            "titleBar.inactiveBackground": "#111318",
-            "statusBar.background": "#111318",
-            "statusBar.noFolderBackground": "#111318",
-            "panel.background": "#15181e",
-            "panel.border": "#222730",
-            "terminal.background": "#15181e",
-            "breadcrumb.background": "#1a1d24",
-            "input.background": "#111318",
-            "dropdown.background": "#15181e",
-            "list.hoverBackground": "#20242c",
-            "editorGroup.border": "#222730",
-            "sideBar.border": "#222730",
-            "activityBar.border": "#222730",
-            "titleBar.border": "#222730",
-            "statusBar.border": "#222730"
-        }
+        "editorRuler.foreground": "#ffffff15"
     }
 }

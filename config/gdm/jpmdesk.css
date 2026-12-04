@@ -1,0 +1,33 @@
+
+/* ===== jpmdesk: ajustes da tela de login (extras/login.sh) ===== */
+stage { font-family: Inter, Cantarell, sans-serif; }
+
+/* wallpaper de fundo (gerado a partir do seu, um pouco mais escuro) */
+#lockDialogGroup {
+  background: #0a0d12 url("file:///usr/share/backgrounds/jpmdesk/login.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: 0 0; }
+
+/* barra superior transparente sobre o wallpaper; relógio em destaque */
+#panel.login-screen, #panel.unlock-screen { background-color: transparent; }
+#panel.login-screen .panel-button.clock-display .clock,
+#panel.unlock-screen .panel-button.clock-display .clock {
+  font-weight: 600;
+  font-size: 1.05em;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
+
+/* lista de usuários e campo de senha legíveis sobre a imagem */
+.login-dialog-user-list-view {
+  background-color: rgba(10, 13, 18, 0.45);
+  border-radius: 18px;
+  padding: 12px 8px; }
+.login-dialog .user-widget-label,
+.login-dialog-prompt-layout .user-widget-label,
+.login-dialog-button.a11y-button,
+.login-dialog-not-listed-label {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
+.login-dialog-prompt-entry {
+  background-color: rgba(10, 13, 18, 0.55);
+  border-radius: 10px; }
